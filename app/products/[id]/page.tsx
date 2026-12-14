@@ -60,6 +60,10 @@ export default async function ProductPage(props: { params: Promise<{ id: string 
   const product = products.find((p) => p.id === params.id);
   if (!product) notFound();
 
+  const parsedPrice = product.price
+    ? product.price.replace(/[^0-9.]/g, "")
+    : undefined;
+
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -86,6 +90,7 @@ export default async function ProductPage(props: { params: Promise<{ id: string 
     })),
     offers: {
       "@type": "Offer",
+      ...(parsedPrice ? { price: parsedPrice } : {}),
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       seller: {

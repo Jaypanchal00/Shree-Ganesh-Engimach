@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bottle Packaging Machines | Shree Ganesh Engimach",
     description:
-      "Complete range of filling, capping, labeling, washing machines & spare parts. Competitive prices. 500+ satisfied clients. Call: +91 97253 97262",
+      "Complete range of bottle filling, capping, labeling, washing machines & CNC spare parts from Shree Ganesh Engimach, Ahmedabad. Call: +91 97253 97262",
     url: `${BASE_URL}/products`,
     images: [
       {
-        url: `${BASE_URL}/filling-machine.png`,
-        width: 1200,
-        height: 630,
+        url: `${BASE_URL}/im-products/im-2855711244488-1.jpg`,
+        width: 1000,
+        height: 750,
         alt: "Bottle Filling Machine by Shree Ganesh Engimach",
       },
     ],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Bottle Packaging Machines | Shree Ganesh Engimach",
     description:
       "Filling, capping, labeling, washing machines & spare parts. Best price guaranteed.",
-    images: [`${BASE_URL}/filling-machine.png`],
+    images: [`${BASE_URL}/im-products/im-2855711244488-1.jpg`],
   },
 };
 

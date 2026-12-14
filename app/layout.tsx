@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import QuickEnquiryModal from "@/components/QuickEnquiryModal";
 
 const BASE_URL = "https://shreeganeshengimach.com";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Shree Ganesh Engimach",
   },
   description:
-    "Premier manufacturer of bottle filling, capping, washing, labeling machines & spare parts in Ahmedabad, India. 500+ installations, export-ready packaging solutions since 2019.",
+    "Manufacturer and supplier of filling machine parts, liquid filling machines, ROPP & screw capping machines, bottle washing, sealing and labeling machines in Odhav, Ahmedabad, Gujarat.",
   keywords: [
     "bottle packaging machine",
     "filling machine manufacturer Ahmedabad",
@@ -64,18 +65,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Shree Ganesh Engimach | Bottle Packaging Machines & Spare Parts",
     description:
-      "Premier manufacturer of bottle filling, capping, washing & labeling machines in Ahmedabad. 500+ installations. Export-ready quality since 2019.",
+      "Manufacturer and supplier of filling machine parts, bottle filling, capping, washing, sealing & labeling machines in Odhav, Ahmedabad.",
     type: "website",
     url: BASE_URL,
     siteName: "Shree Ganesh Engimach",
     locale: "en_IN",
     images: [
       {
-        url: `${BASE_URL}/hero-bg.png`,
-        width: 1200,
-        height: 630,
-        alt: "Shree Ganesh Engimach - Bottle Packaging Machines",
-        type: "image/png",
+        url: `${BASE_URL}/Factory1.jpeg`,
+        width: 1280,
+        height: 720,
+        alt: "Shree Ganesh Engimach - Bottle Packaging Machines Manufacturer, Odhav, Ahmedabad",
+        type: "image/jpeg",
       },
     ],
   },
@@ -83,13 +84,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shree Ganesh Engimach | Bottle Packaging Machines",
     description:
-      "Premier manufacturer of bottle filling, capping, washing & labeling machines in Ahmedabad, India.",
-    images: [`${BASE_URL}/hero-bg.png`],
-    creator: "@shreeganeshengimach",
-    site: "@shreeganeshengimach",
-  },
-  verification: {
-    google: "your-google-site-verification-code",
+      "Manufacturer of bottle filling, capping, washing, sealing & labeling machines in Odhav, Ahmedabad, India.",
+    images: [`${BASE_URL}/Factory1.jpeg`],
   },
   other: {
     "geo.region": "IN-GJ",
@@ -117,17 +113,21 @@ const organizationSchema = {
   alternateName: "SGE Packaging Machines",
   description:
     "Manufacturer of bottle filling, capping, washing, labeling machines and spare parts in Ahmedabad, India.",
-  vatID: "24FGYPP3784D1Z0",
+  vatID: "24FGYPP3784D1ZQ",
   url: BASE_URL,
   logo: {
     "@type": "ImageObject",
-    url: `${BASE_URL}/main-logo.png`,
+    url: `${BASE_URL}/main-logo-v2.png`,
     width: 320,
     height: 70,
   },
-  image: `${BASE_URL}/hero-bg.png`,
-  foundingDate: "2019",
-  numberOfEmployees: { "@type": "QuantitativeValue", value: 50 },
+  image: `${BASE_URL}/Factory1.jpeg`,
+  founder: {
+    "@type": "Person",
+    name: "Panchal Rahul Kirtibhai",
+  },
+  foundingDate: "2024",
+  numberOfEmployees: { "@type": "QuantitativeValue", maxValue: 10 },
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -158,6 +158,7 @@ const organizationSchema = {
     longitude: "72.5714",
   },
   sameAs: [
+    "https://www.indiamart.com/shreeganesh-pharmatech/",
     "https://wa.me/919725397262",
   ],
 };
@@ -168,10 +169,10 @@ const localBusinessSchema = {
   "@id": `${BASE_URL}/#localbusiness`,
   name: "Shree Ganesh Engimach",
   description:
-    "Manufacturer and supplier of high-quality bottle packaging machines including filling, capping, washing, labeling machines and spare parts. Serving industries across India since 2019.",
+    "Manufacturer and supplier of bottle packaging machines including filling, capping, washing, labeling machines and spare parts in Odhav, Ahmedabad.",
   url: BASE_URL,
   telephone: "+91-9725397262",
-  email: "jkpanchal3491@gmail.com",
+  email: "shreeganeshengimach@gmail.com",
   priceRange: "₹₹₹",
   currenciesAccepted: "INR",
   paymentAccepted: "Cash, Bank Transfer, Cheque",
@@ -226,23 +227,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr">
+    <html lang="en-IN" dir="ltr">
       <head>
-        {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
-        {/* Google Fonts */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
-
-        {/* Viewport & Theme */}
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="theme-color" content="#0F3D5E" />
-        <meta name="msapplication-TileColor" content="#0F3D5E" />
+        <meta name="theme-color" content="#0E223D" />
+        <meta name="msapplication-TileColor" content="#0E223D" />
         <meta name="format-detection" content="telephone=yes" />
 
         {/* JSON-LD Structured Data */}
@@ -260,10 +255,12 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a className="skip" href="#main">Skip to content</a>
         <Navbar />
-        <main id="main-content">{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <QuickEnquiryModal />
       </body>
     </html>
   );

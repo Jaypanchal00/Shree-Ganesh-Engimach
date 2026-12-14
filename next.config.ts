@@ -12,13 +12,17 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "**.googleusercontent.com",
       },
+      {
+        protocol: "https",
+        hostname: "5.imimg.com",
+      },
     ],
   },
   experimental: {
     optimizeCss: false,
   },
   async headers() {
-    return [
+    const securityHeaders = [
       {
         source: "/(.*)",
         headers: [
@@ -48,17 +52,21 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        // Static assets - aggressive caching
-        source: "/(.*)\\.(ico|png|svg|jpg|jpeg|webp|avif|woff|woff2|ttf|css|js)$",
+    ];
+
+    if (process.env.NODE_ENV === "production") {
+      securityHeaders.push({
+        source: "/(.*)\\.(ico|png|svg|jpg|jpeg|webp|avif|woff|woff2|ttf)$",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
           },
         ],
-      },
-    ];
+      });
+    }
+
+    return securityHeaders;
   },
 };
 

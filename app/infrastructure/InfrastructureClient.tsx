@@ -5,8 +5,8 @@ import { FiCheckCircle, FiArrowRight } from "react-icons/fi";
 import { FaIndustry, FaCogs, FaMicroscope, FaWrench, FaBuilding, FaTruck } from "react-icons/fa";
 
 const infrastructure = [
-  { icon: <FaIndustry />, title: "20,000 Sq.Ft Facility", desc: "Our main manufacturing plant" },
-  { icon: <FaCogs />, title: "CNC Machining Centers", desc: "12 state-of-the-art CNC machining centers" },
+  { icon: <FaIndustry />, title: "Odhav Manufacturing Unit", desc: "Single integrated plant in Ahmedabad" },
+  { icon: <FaCogs />, title: "In-House CNC Machining", desc: "Precision CNC & lathe operations" },
   { icon: <FaMicroscope />, title: "Quality Control Lab", desc: "In-house metrology" },
   { icon: <FaWrench />, title: "Fabrication Workshop", desc: "Fully equipped fabrication shop" },
   { icon: <FaBuilding />, title: "Assembly Area", desc: "Clean, organized assembly floor" },
@@ -16,20 +16,18 @@ const infrastructure = [
 export default function InfrastructureClient() {
   return (
     <>
-      {/* Hero */}
-      <section style={{ background: "linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%)", padding: "80px 0 60px", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
-        <div className="container-custom" style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-          <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.85rem", marginBottom: "12px", fontFamily: "'Poppins', sans-serif" }}>
-            <Link href="/" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Home</Link>
-            <span style={{ margin: "0 8px" }}>›</span>
-            <span style={{ color: "white" }}>Infrastructure</span>
+      {/* Light Page Hero */}
+      <section className="page-hero">
+        <div className="container page-hero__inner">
+          <div className="crumbs">
+            <Link href="/">Home</Link>
+            <span>›</span>
+            <span aria-current="page">Infrastructure</span>
           </div>
-          <h1 style={{ color: "white", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800, fontFamily: "'Poppins', sans-serif", marginBottom: "16px" }}>
-            Our Infrastructure
-          </h1>
-          <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "1.05rem", maxWidth: "500px", margin: "0 auto" }}>
-            State-of-the-art manufacturing facility built for precision, quality, and scale.
+          <p className="eyebrow">Odhav Works · Ahmedabad</p>
+          <h1>Our Manufacturing Infrastructure</h1>
+          <p className="muted" style={{ maxWidth: "580px", fontSize: "1.05rem", marginBottom: 0 }}>
+            In-house CNC machining centers, stainless-steel fabrication and 5-stage quality testing built for precision and scale.
           </p>
         </div>
       </section>
@@ -43,16 +41,16 @@ export default function InfrastructureClient() {
               <h2 className="section-title">World-Class Manufacturing<br /><span style={{ color: "var(--secondary)" }}>Infrastructure</span></h2>
               <div className="red-line" />
               <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "24px" }}>
-                Our manufacturing facility in Ahmedabad&apos;s GIDC industrial area is equipped with the latest machinery and technology to ensure every machine we produce meets international quality standards.
+                Our single manufacturing facility at Shed No 22/A, Rameshwar Industrial Estate, Odhav, Ahmedabad is equipped with modern CNC and fabrication machinery so every machine is built and tested under one roof.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 {[
-                  "20,000 sq.ft main manufacturing plant",
-                  "12 CNC machining centers + 5 lathes",
-                  "Full fabrication and welding shop",
-                  "In-house quality control laboratory",
-                  "Overhead crane capacity up to 5 tons",
-                  "Dedicated training and demonstration area",
+                  "Single integrated unit at Odhav, Ahmedabad",
+                  "In-house CNC turning & precision lathe machining",
+                  "Dedicated stainless-steel fabrication & TIG/MIG welding",
+                  "In-house dimensional & fill-accuracy quality testing",
+                  "Hands-on 10-member engineering & technician team",
+                  "Live machine trial & client demonstration area",
                 ].map((p, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                     <FiCheckCircle size={16} style={{ color: "var(--secondary)", flexShrink: 0 }} />
@@ -63,12 +61,12 @@ export default function InfrastructureClient() {
             </div>
             <div className="factory-image-grid">
               <div style={{ display: "grid", gap: "10px" }}>
-                <Image src="/Factory1.jpeg" alt="Factory Floor" width={400} height={300} style={{ width: "100%", height: "200px", objectFit: "cover", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
-                <Image src="/Factory2.jpeg" alt="Assembly Unit" width={400} height={300} style={{ width: "100%", height: "250px", objectFit: "cover", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
+                <Image src="/Factory1.jpeg" alt="Odhav Unit Signboard" width={400} height={225} style={{ width: "100%", height: "200px", objectFit: "contain", background: "#0d1b2f", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
+                <Image src="/real-filling-machine.jpeg" alt="Automatic Liquid Filling Assembly" width={400} height={300} style={{ width: "100%", height: "250px", objectFit: "contain", background: "#ffffff", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
               </div>
               <div style={{ display: "grid", gap: "10px" }}>
-                <Image src="/Factory3.jpeg" alt="Machinery" width={400} height={300} style={{ width: "100%", height: "250px", objectFit: "cover", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
-                <Image src="/Factory4.jpeg" alt="Dispatch Area" width={400} height={300} style={{ width: "100%", height: "200px", objectFit: "cover", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
+                <Image src="/Factory4.jpeg" alt="Machining & Lathe Floor" width={400} height={225} style={{ width: "100%", height: "250px", objectFit: "cover", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
+                <Image src="/real-machine2.jpeg" alt="Inline Capping Machine Unit" width={400} height={300} style={{ width: "100%", height: "200px", objectFit: "contain", background: "#ffffff", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }} />
               </div>
             </div>
           </div>
@@ -115,19 +113,19 @@ export default function InfrastructureClient() {
           <div className="precision-grid" style={{ marginBottom: "60px" }}>
             <div className="infra-side-gallery" style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               <div style={{ display: "grid", gap: "16px" }}>
-                <div style={{ position: "relative", height: "clamp(180px, 30vw, 300px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
-                  <Image src={encodeURI("/New 3.jpeg")} alt="Precision Component" fill style={{ objectFit: "contain" }} />
+                <div style={{ position: "relative", height: "clamp(180px, 30vw, 280px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
+                  <Image src="/real-capping-machine.jpeg" alt="4-Roller ROPP Capping Head" fill style={{ objectFit: "contain" }} />
                 </div>
-                <div style={{ position: "relative", height: "clamp(120px, 20vw, 200px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
-                  <Image src={encodeURI("/New 5.jpeg")} alt="Machined Part" fill style={{ objectFit: "contain" }} />
+                <div style={{ position: "relative", height: "clamp(140px, 20vw, 200px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
+                  <Image src="/New2.jpeg" alt="Screw Capping Chuck" fill style={{ objectFit: "contain" }} />
                 </div>
               </div>
               <div style={{ display: "grid", gap: "16px", paddingTop: "clamp(0px, 5vw, 40px)" }}>
-                <div style={{ position: "relative", height: "clamp(120px, 20vw, 200px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
-                  <Image src={encodeURI("/New 7.jpeg")} alt="High Quality Spares" fill style={{ objectFit: "contain" }} />
+                <div style={{ position: "relative", height: "clamp(140px, 20vw, 200px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
+                  <Image src="/real-star-plate.jpeg" alt="SS Bottle Star Plate" fill style={{ objectFit: "contain" }} />
                 </div>
-                <div style={{ position: "relative", height: "clamp(180px, 30vw, 300px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
-                  <Image src={encodeURI("/New 4.jpeg")} alt="Technical Spare" fill style={{ objectFit: "contain" }} />
+                <div style={{ position: "relative", height: "clamp(180px, 30vw, 280px)", borderRadius: "24px", overflow: "hidden", border: "1px solid var(--border)", background: "white", boxShadow: "0 10px 30px rgba(0,0,0,0.1)", padding: "12px" }}>
+                  <Image src="/real-giva-assembly.jpeg" alt="Geneva Mechanism Assembly" fill style={{ objectFit: "contain" }} />
                 </div>
               </div>
             </div>

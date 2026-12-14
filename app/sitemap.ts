@@ -1,14 +1,29 @@
 import { MetadataRoute } from "next";
+import { products } from "@/constants/products";
 
 const BASE_URL = "https://shreeganeshengimach.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/products", "/about", "/infrastructure", "/gallery", "/contact"].map((route) => ({
-    url: `${BASE_URL}${route}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1 : 0.8,
+  const now = new Date().toISOString();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${BASE_URL}/products`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${BASE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE_URL}/infrastructure`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/gallery`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE_URL}/sitemap-html`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${BASE_URL}/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  ];
+
+  const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
+    url: `${BASE_URL}/products/${product.id}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.85,
   }));
 
-  return routes;
+  return [...staticRoutes, ...productRoutes];
 }

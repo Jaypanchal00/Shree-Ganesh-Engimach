@@ -3,7 +3,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { FiPhone, FiMail, FiMapPin, FiSend, FiCheckCircle, FiClock } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import axios from "axios";
 
 export default function ContactClient() {
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", product: "", message: "" });
@@ -15,8 +14,13 @@ export default function ContactClient() {
     setLoading(true);
 
     try {
-      const response = await axios.post("/api/contact", form);
-      if (response.data.success) {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
         setSubmitted(true);
       } else {
         alert("Failed to send message. Please try again or contact us directly.");
@@ -32,26 +36,24 @@ export default function ContactClient() {
   const contactInfo = [
     { icon: <FiPhone size={22} />, label: "Phone", value: "+91 97253 97262", href: "tel:+919725397262", color: "var(--primary)" },
     { icon: <FaWhatsapp size={22} />, label: "WhatsApp", value: "+91 97253 97262", href: "https://wa.me/919725397262", color: "#25D366" },
-    { icon: <FiMail size={22} />, label: "Email", value: "jkpanchal3491@gmail.com", href: "mailto:jkpanchal3491@gmail.com", color: "var(--secondary)" },
+    { icon: <FiMail size={22} />, label: "Email", value: "shreeganeshengimach@gmail.com", href: "mailto:shreeganeshengimach@gmail.com", color: "var(--secondary)" },
     { icon: <FiMapPin size={22} />, label: "Address", value: "Shed No 22/A, Rameshwar Ind. Estate, Odhav, Ahmedabad-382415", href: "https://www.google.co.in/maps/dir//23.02705,72.64902/@23.0588416,72.6663168,14z", color: "#7c3aed" },
   ];
 
   return (
     <>
-      {/* Hero */}
-      <section style={{ background: "linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%)", padding: "80px 0 60px", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
-        <div className="container-custom" style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-          <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.85rem", marginBottom: "12px", fontFamily: "'Poppins', sans-serif" }}>
-            <Link href="/" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Home</Link>
-            <span style={{ margin: "0 8px" }}>›</span>
-            <span style={{ color: "white" }}>Contact</span>
+      {/* Light Page Hero */}
+      <section className="page-hero">
+        <div className="container page-hero__inner">
+          <div className="crumbs">
+            <Link href="/">Home</Link>
+            <span>›</span>
+            <span aria-current="page">Contact</span>
           </div>
-          <h1 style={{ color: "white", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800, fontFamily: "'Poppins', sans-serif", marginBottom: "16px" }}>
-            Get In Touch
-          </h1>
-          <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "1.05rem", maxWidth: "500px", margin: "0 auto" }}>
-            Ready to discuss your packaging requirements? We&apos;re here to help with a free consultation.
+          <p className="eyebrow">Request a Quotation</p>
+          <h1>Get In Touch</h1>
+          <p className="muted" style={{ maxWidth: "580px", fontSize: "1.05rem", marginBottom: 0 }}>
+            Ready to discuss your bottle packaging requirements? Share your bottle size, liquid type and BPH speed for a fast, tailored quote.
           </p>
         </div>
       </section>

@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/contact`,
     images: [
       {
-        url: `${BASE_URL}/hero-bg.png`,
-        width: 1200,
-        height: 630,
+        url: `${BASE_URL}/Factory1.jpeg`,
+        width: 1280,
+        height: 720,
         alt: "Contact Shree Ganesh Engimach - Packaging Machine Manufacturer",
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Shree Ganesh Engimach | Get a Free Quote",
     description: "Call or WhatsApp +91 97253 97262. Located in Odhav, Ahmedabad.",
-    images: [`${BASE_URL}/hero-bg.png`],
+    images: [`${BASE_URL}/Factory1.jpeg`],
   },
 };
 
@@ -58,7 +58,7 @@ const contactSchema = {
     "@type": "Organization",
     name: "Shree Ganesh Engimach",
     telephone: "+91-9725397262",
-    email: "jkpanchal3491@gmail.com",
+    email: "shreeganeshengimach@gmail.com",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Shed No 22/A, Rameshwar Ind. Estate, NR. Jay Chemical, Odhav",

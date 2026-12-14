@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/gallery`,
     images: [
       {
-        url: `${BASE_URL}/factory-interior.png`,
-        width: 1200,
-        height: 630,
-        alt: "Shree Ganesh Engimach Factory Interior - Manufacturing Unit Ahmedabad",
+        url: `${BASE_URL}/Factory4.jpeg`,
+        width: 1280,
+        height: 720,
+        alt: "Shree Ganesh Engimach Workshop Floor - Manufacturing Unit Ahmedabad",
       },
     ],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Photo Gallery | Shree Ganesh Engimach",
     description: "Factory, machine & manufacturing unit photos from Shree Ganesh Engimach.",
-    images: [`${BASE_URL}/factory-interior.png`],
+    images: [`${BASE_URL}/Factory4.jpeg`],
   },
 };
 

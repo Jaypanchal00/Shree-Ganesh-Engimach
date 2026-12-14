@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { FiCheckCircle, FiArrowRight } from "react-icons/fi";
-import { FaIndustry, FaCogs, FaMicroscope, FaWrench, FaBuilding, FaTruck } from "react-icons/fa";
 
 const BASE_URL = "https://shreeganeshengimach.com";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Infrastructure | Shree Ganesh Engimach - CNC Machining, 20,000 Sq.Ft Facility",
+  title: "Manufacturing Infrastructure | Shree Ganesh Engimach - CNC Machining & Odhav Unit",
   description:
-    "Explore Shree Ganesh Engimach's 20,000 sq.ft manufacturing facility in Ahmedabad GIDC with 12 CNC machining centers, in-house quality lab, TIG/MIG welding, and full dispatch capabilities.",
+    "Explore Shree Ganesh Engimach's single manufacturing unit at Odhav, Ahmedabad with in-house CNC machining, quality inspection, TIG/MIG welding, and dispatch capabilities.",
   keywords: [
     "packaging machine manufacturing facility Ahmedabad",
     "CNC machining center Gujarat",
@@ -23,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Manufacturing Infrastructure | Shree Ganesh Engimach",
     description:
-      "20,000 sq.ft facility with 12 CNC machining centers, quality lab, welding shop and overhead cranes in Ahmedabad GIDC.",
+      "Single Odhav, Ahmedabad unit with in-house CNC machining, quality testing, and stainless-steel fabrication.",
     url: `${BASE_URL}/infrastructure`,
     images: [
       {
@@ -37,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Manufacturing Infrastructure | Shree Ganesh Engimach",
-    description: "20,000 sq.ft facility with 12 CNC machines, quality lab & welding shop in Ahmedabad.",
+    description: "In-house CNC machining, quality testing & fabrication unit in Odhav, Ahmedabad.",
     images: [`${BASE_URL}/Factory1.jpeg`],
   },
 };
@@ -48,7 +44,7 @@ const infrastructureSchema = {
   "@id": `${BASE_URL}/infrastructure#webpage`,
   url: `${BASE_URL}/infrastructure`,
   name: "Manufacturing Infrastructure - Shree Ganesh Engimach",
-  description: "State-of-the-art 20,000 sq.ft manufacturing facility with CNC machining, quality control lab and full fabrication capabilities.",
+  description: "Integrated manufacturing unit at Odhav, Ahmedabad with CNC machining, quality testing and fabrication capabilities.",
   isPartOf: { "@id": `${BASE_URL}/#website` },
   breadcrumb: {
     "@type": "BreadcrumbList",

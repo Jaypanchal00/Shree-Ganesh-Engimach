@@ -4,14 +4,14 @@ import AboutClient from "./AboutClient";
 const BASE_URL = "https://shreeganeshengimach.com";
 
 export const metadata: Metadata = {
-  title: "About Us | Shree Ganesh Engimach - Packaging Machine Manufacturer Since 2019",
+  title: "About Us | Shree Ganesh Engimach - Manufacturer in Odhav, Ahmedabad",
   description:
-    "Shree Ganesh Engimach was established in 2019 in Ahmedabad. Learn our story, mission, team, and why 500+ clients across India trust us for premium bottle packaging machines.",
+    "Shree Ganesh Engimach (Proprietor: Panchal Rahul Kirtibhai) in Odhav, Ahmedabad manufactures and supplies filling machines, capping machines, washing machines, labeling machines and CNC spare parts.",
   keywords: [
     "about Shree Ganesh Engimach",
     "packaging machine manufacturer Ahmedabad",
     "bottle filling machine company Gujarat",
-    "industrial machine manufacturer India since 2019",
+    "Shree Ganesh Engimach Odhav Ahmedabad",
   ],
   alternates: {
     canonical: `${BASE_URL}/about`,
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us | Shree Ganesh Engimach",
     description:
-      "Established in 2019 in Ahmedabad. Learn our story, mission, and why 500+ clients trust us for premium bottle packaging machines.",
+      "Manufacturer of filling machine parts, filling machines, bottle washing, sealing and labeling machines in Odhav, Ahmedabad.",
     url: `${BASE_URL}/about`,
     images: [
       {
-        url: `${BASE_URL}/factory-interior.png`,
-        width: 1200,
-        height: 630,
+        url: `${BASE_URL}/Factory1.jpeg`,
+        width: 1280,
+        height: 720,
         alt: "Shree Ganesh Engimach Manufacturing Facility Ahmedabad",
       },
     ],
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About Us | Shree Ganesh Engimach",
-    description: "Established in 2019. 500+ clients trust us for premium bottle packaging machines.",
-    images: [`${BASE_URL}/factory-interior.png`],
+    description: "Manufacturer of bottle packaging machines and CNC spare parts in Odhav, Ahmedabad.",
+    images: [`${BASE_URL}/Factory1.jpeg`],
   },
 };
 
@@ -45,7 +45,7 @@ const aboutSchema = {
   url: `${BASE_URL}/about`,
   name: "About Shree Ganesh Engimach",
   description:
-    "Learn about Shree Ganesh Engimach — our story, mission, and journey to becoming a leading bottle packaging machine manufacturer in India since 2019.",
+    "Verified company profile of Shree Ganesh Engimach — Proprietorship manufacturing filling, capping, washing, sealing, labeling machines and spare parts in Odhav, Ahmedabad.",
   isPartOf: { "@id": `${BASE_URL}/#website` },
   about: { "@id": `${BASE_URL}/#organization` },
   breadcrumb: {
