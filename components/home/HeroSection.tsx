@@ -12,7 +12,7 @@ const showcaseMachines = [
     tag: "Servo & Volumetric",
     name: "Automatic Four Head Liquid Filling Machine",
     spec: "40 – 100 BPM · ±0.5% Fill Accuracy · SS 316L",
-    img: "/im-products/im-2855711244488-1.jpg",
+    img: "/real-filling-machine.jpeg",
     href: "/products/im-2855711244488",
   },
   {

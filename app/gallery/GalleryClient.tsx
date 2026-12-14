@@ -52,7 +52,7 @@ const galleryData = [
   },
   {
     id: "gal-7",
-    src: "/im-products/im-2855711244488-1.jpg",
+    src: "/im-products/im-2855545201373-2.jpeg",
     alt: "Automatic Four Head Liquid Filling Machine",
     category: "Machinery",
     title: "Automatic Four-Head Liquid Filler",

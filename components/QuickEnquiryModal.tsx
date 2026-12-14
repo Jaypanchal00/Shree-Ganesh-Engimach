@@ -143,11 +143,12 @@ export default function QuickEnquiryModal() {
             </p>
             <div className="sge-modal__imgbox">
               <Image
-                src="/im-products/im-2855545201373-1.jpg"
-                alt="Automatic Liquid Filling Machine by Shree Ganesh Engimach"
+                src="/im-products/im-2855711243673-1.jpeg"
+                alt="Automatic 4-Head Rotary ROPP Capping Machine by Shree Ganesh Engimach"
                 fill
+                priority
                 sizes="(max-width: 760px) 90vw, 340px"
-                style={{ objectFit: "contain", padding: "12px" }}
+                style={{ objectFit: "contain", padding: "10px" }}
               />
             </div>
           </div>

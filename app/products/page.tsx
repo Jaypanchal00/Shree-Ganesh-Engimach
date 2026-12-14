@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/products`,
     images: [
       {
-        url: `${BASE_URL}/im-products/im-2855711244488-1.jpg`,
+        url: `${BASE_URL}/im-products/im-2855711243673-1.jpeg`,
         width: 1000,
-        height: 750,
-        alt: "Bottle Filling Machine by Shree Ganesh Engimach",
+        height: 850,
+        alt: "Rotary ROPP Capping Machine by Shree Ganesh Engimach",
       },
     ],
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Bottle Packaging Machines | Shree Ganesh Engimach",
     description:
       "Filling, capping, labeling, washing machines & spare parts. Best price guaranteed.",
-    images: [`${BASE_URL}/im-products/im-2855711244488-1.jpg`],
+    images: [`${BASE_URL}/im-products/im-2855711243673-1.jpeg`],
   },
 };
 
