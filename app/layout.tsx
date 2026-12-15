@@ -55,14 +55,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: BASE_URL,
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.png", type: "image/png" },
-    ],
-    apple: [{ url: "/logo.png" }],
-    shortcut: "/favicon.ico",
-  },
   openGraph: {
     title: "Shree Ganesh Engimach | Bottle Packaging Machines & Spare Parts",
     description:
@@ -199,8 +191,8 @@ const localBusinessSchema = {
     longitude: "72.5714",
   },
   hasMap: "https://maps.google.com/?q=Shree+Ganesh+Engimach+Odhav+Ahmedabad",
-  image: [`${BASE_URL}/hero-bg.png`, `${BASE_URL}/Factory1.jpeg`],
-  logo: `${BASE_URL}/main-logo.png`,
+  image: [`${BASE_URL}/Factory1.jpeg`, `${BASE_URL}/Factory4.jpeg`],
+  logo: `${BASE_URL}/main-logo-v2.png`,
 };
 
 const websiteSchema = {
