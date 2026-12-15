@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Image from "next/image";
 import {
   FiX,
   FiArrowRight,
@@ -28,6 +27,7 @@ const machineOptions = [
 
 export default function QuickEnquiryModal() {
   const [open, setOpen] = useState(false);
+  const [imgSrc, setImgSrc] = useState("/im-products/im-2855711243673-1.jpeg");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -57,7 +57,7 @@ export default function QuickEnquiryModal() {
 
     const timer = window.setTimeout(() => {
       setOpen(true);
-    }, 850);
+    }, 1300);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -142,13 +142,22 @@ export default function QuickEnquiryModal() {
               Odhav, Ahmedabad · GST Verified
             </p>
             <div className="sge-modal__imgbox">
-              <Image
-                src="/im-products/im-2855711243673-1.jpeg"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imgSrc}
                 alt="Automatic 4-Head Rotary ROPP Capping Machine by Shree Ganesh Engimach"
-                fill
-                priority
-                sizes="(max-width: 760px) 90vw, 340px"
-                style={{ objectFit: "contain", padding: "10px" }}
+                width={340}
+                height={255}
+                loading="eager"
+                decoding="async"
+                onError={() => setImgSrc("/real-filling-machine.jpeg")}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                  padding: "10px",
+                  display: "block",
+                }}
               />
             </div>
           </div>

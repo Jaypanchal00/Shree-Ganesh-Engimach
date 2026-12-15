@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import QuickEnquiryModal from "@/components/QuickEnquiryModal";
+import Preloader from "@/components/Preloader";
 
 const BASE_URL = "https://shreeganeshengimach.com";
 
@@ -255,6 +256,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <Preloader />
         <a className="skip" href="#main">Skip to content</a>
         <Navbar />
         <main id="main">{children}</main>
