@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiSearch, FiArrowRight, FiMessageCircle } from "react-icons/fi";
 import { FaWrench, FaTint, FaCogs, FaTags, FaShower, FaClipboardList, FaSearch, FaTruckLoading } from "react-icons/fa";
-import { products } from "@/constants/products";
+import { products as defaultProducts, type Product } from "@/constants/products";
 
 const categories = [
   { id: "all", label: "All Products", icon: <FaWrench /> },
@@ -17,7 +17,11 @@ const categories = [
   { id: "spare-parts", label: "Spare Parts", icon: <FaCogs /> },
 ];
 
-export default function ProductsClient() {
+export default function ProductsClient({
+  initialProducts = defaultProducts,
+}: {
+  initialProducts?: Product[];
+}) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -33,7 +37,7 @@ export default function ProductsClient() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  const filtered = products.filter((p) => {
+  const filtered = initialProducts.filter((p) => {
     const matchCat = activeCategory === "all" || p.category === activeCategory;
     const matchSearch =
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

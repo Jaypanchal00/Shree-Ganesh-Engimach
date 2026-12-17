@@ -1,14 +1,26 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowLeft, FiCheck, FiMessageSquare, FiSettings, FiActivity, FiShield } from "react-icons/fi";
+import { FiArrowLeft, FiCheck, FiMessageSquare, FiSettings, FiActivity, FiShield, FiDownload } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Product } from "@/constants/products";
 
 export default function ProductDetailClient({ product }: { product: Product }) {
   const gallery = product.images && product.images.length > 0 ? product.images : [product.image];
   const [activeImage, setActiveImage] = useState(gallery[0]);
+
+  useEffect(() => {
+    fetch("/api/analytics/view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        productId: product.id,
+        productName: product.name,
+        category: product.category,
+      }),
+    }).catch(() => {});
+  }, [product.id, product.name, product.category]);
 
   const specEntries = Object.entries(product.specs).filter(([, v]) => v && v !== "AS PER STANDARD");
 
@@ -263,6 +275,26 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                     <FaWhatsapp className="icon" /> Chat on WhatsApp
                   </a>
                 </div>
+                <a
+                  href={`/api/brochure/${product.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "8px",
+                    padding: "11px 16px",
+                    borderRadius: "10px",
+                    border: "1px solid rgba(255, 255, 255, 0.25)",
+                    background: "rgba(255, 255, 255, 0.08)",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    fontSize: "0.9rem",
+                  }}
+                >
+                  <FiDownload size={16} /> Download Technical Spec Sheet (PDF)
+                </a>
               </div>
             </div>
           </div>

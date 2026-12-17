@@ -90,6 +90,7 @@ export default function QuickEnquiryModal() {
           phone: phone.trim(),
           email: email.trim(),
           product,
+          source: "quick-enquiry",
           message: `Quick Enquiry popup callback request for: ${product}`,
         }),
       });

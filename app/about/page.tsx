@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import AboutClient from "./AboutClient";
-
-const BASE_URL = "https://shreeganeshengimach.com";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us | Shree Ganesh Engimach - Manufacturer in Odhav, Ahmedabad",

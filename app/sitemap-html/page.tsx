@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FiHome, FiInfo, FiLayers, FiGrid, FiCamera, FiPhone, FiShield, FiFileText, FiArrowRight } from "react-icons/fi";
-import { products } from "@/constants/products";
+import { getPublicProducts } from "@/lib/data";
+import { BASE_URL } from "@/lib/site";
 
-const BASE_URL = "https://shreeganeshengimach.com";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Sitemap | Shree Ganesh Engimach - All Packaging Machines & Pages",
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HTMLSitemap() {
+export default async function HTMLSitemap() {
+  const products = await getPublicProducts();
   const mainLinks = [
     { label: "Home", href: "/", icon: <FiHome /> },
     { label: "All Products (53)", href: "/products", icon: <FiLayers /> },

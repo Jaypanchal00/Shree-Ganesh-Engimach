@@ -1,9 +1,11 @@
 import { Metadata } from "next";
 import { products } from "@/constants/products";
+import { getPublicProductById } from "@/lib/data";
+import { BASE_URL } from "@/lib/site";
 import ProductDetailClient from "./ProductDetailClient";
 import { notFound } from "next/navigation";
 
-const BASE_URL = "https://shreeganeshengimach.com";
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   return products.map((product) => ({
@@ -13,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const params = await props.params;
-  const product = products.find((p) => p.id === params.id);
+  const product = await getPublicProductById(params.id);
   if (!product) return { title: "Product Not Found" };
 
   const categoryLabel = product.category.charAt(0).toUpperCase() + product.category.slice(1).replace("-", " ");
@@ -57,7 +59,7 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
 
 export default async function ProductPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
-  const product = products.find((p) => p.id === params.id);
+  const product = await getPublicProductById(params.id);
   if (!product) notFound();
 
   const parsedPrice = product.price

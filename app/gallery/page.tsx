@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import GalleryClient from "./GalleryClient";
+import { getPublicGalleryItems } from "@/lib/data";
+import { BASE_URL } from "@/lib/site";
 
-const BASE_URL = "https://shreeganeshengimach.com";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Photo Gallery | Shree Ganesh Engimach - Factory, Machines & Manufacturing Unit",
@@ -56,14 +58,15 @@ const gallerySchema = {
   },
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const items = await getPublicGalleryItems();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
       />
-      <GalleryClient />
+      <GalleryClient initialItems={items} />
     </>
   );
 }

@@ -7,8 +7,7 @@ import ApplicationsSection from "@/components/home/ApplicationsSection";
 import SparesSpotlight from "@/components/home/SparesSpotlight";
 import TrustAndFaqSection from "@/components/home/TrustAndFaqSection";
 import InquiryCTA from "@/components/home/InquiryCTA";
-
-const BASE_URL = "https://shreeganeshengimach.com";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Shree Ganesh Engimach | Bottle Packaging Machines & Spare Parts in Ahmedabad",

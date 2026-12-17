@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import ProductsClient from "./ProductsClient";
+import { getPublicProducts } from "@/lib/data";
+import { BASE_URL } from "@/lib/site";
 
-const BASE_URL = "https://shreeganeshengimach.com";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Bottle Packaging Machines | Filling, Capping, Labeling, Washing - Shree Ganesh Engimach",
@@ -95,14 +97,15 @@ const productsSchema = {
   },
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const items = await getPublicProducts();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productsSchema) }}
       />
-      <ProductsClient />
+      <ProductsClient initialProducts={items} />
     </>
   );
 }

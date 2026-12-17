@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiTool } from "react-icons/fi";
-import { products } from "@/constants/products";
+import { getPublicProducts } from "@/lib/data";
 
 const FEATURED_SPARE_IDS = [
   "im-2855598387955",
@@ -10,9 +10,10 @@ const FEATURED_SPARE_IDS = [
   "im-2855598349873",
 ];
 
-export default function SparesSpotlight() {
+export default async function SparesSpotlight() {
+  const allProducts = await getPublicProducts();
   const spares = FEATURED_SPARE_IDS.map((id) =>
-    products.find((p) => p.id === id)
+    allProducts.find((p) => p.id === id)
   ).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (

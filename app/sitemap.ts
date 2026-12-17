@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
-import { products } from "@/constants/products";
+import { getPublicProducts } from "@/lib/data";
+import { BASE_URL } from "@/lib/site";
 
-const BASE_URL = "https://shreeganeshengimach.com";
+export const revalidate = 60;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();
+  const items = await getPublicProducts();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
@@ -18,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
+  const productRoutes: MetadataRoute.Sitemap = items.map((product) => ({
     url: `${BASE_URL}/products/${product.id}`,
     lastModified: now,
     changeFrequency: "weekly",

@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import QuickEnquiryModal from "@/components/QuickEnquiryModal";
-import Preloader from "@/components/Preloader";
-
-const BASE_URL = "https://shreeganeshengimach.com";
+import PublicChrome from "@/components/PublicChrome";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -248,13 +243,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Preloader />
-        <a className="skip" href="#main">Skip to content</a>
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
-        <QuickEnquiryModal />
+        <PublicChrome>{children}</PublicChrome>
       </body>
     </html>
   );

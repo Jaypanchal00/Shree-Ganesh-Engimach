@@ -1,13 +1,12 @@
 import { MetadataRoute } from "next";
-
-const BASE_URL = "https://shreeganeshengimach.com";
+import { BASE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/admin/"],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,

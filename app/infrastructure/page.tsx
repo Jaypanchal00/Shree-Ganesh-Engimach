@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-
-const BASE_URL = "https://shreeganeshengimach.com";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Manufacturing Infrastructure | Shree Ganesh Engimach - CNC Machining & Odhav Unit",
