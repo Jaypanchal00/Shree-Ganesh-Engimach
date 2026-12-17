@@ -8,26 +8,31 @@ export default function ContactClient() {
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", product: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, source: "contact-page" }),
       });
       const data = await response.json();
       if (response.ok && data.success) {
         setSubmitted(true);
       } else {
-        alert("Failed to send message. Please try again or contact us directly.");
+        setErrorMsg(
+          data?.error ||
+            "Could not submit inquiry right now. Please message us on WhatsApp directly."
+        );
       }
     } catch (error) {
       console.error("API Email Error:", error);
-      alert("Failed to send message. Please check your connection and try again.");
+      setErrorMsg("Connection issue while sending. Please message us on WhatsApp directly.");
     } finally {
       setLoading(false);
     }
@@ -171,6 +176,40 @@ export default function ContactClient() {
                         style={{ resize: "vertical" }}
                       />
                     </div>
+
+                    {errorMsg && (
+                      <div
+                        style={{
+                          padding: "12px 14px",
+                          borderRadius: "10px",
+                          background: "#fef2f2",
+                          border: "1px solid #fecaca",
+                          color: "#991b1b",
+                          fontSize: "0.88rem",
+                          display: "grid",
+                          gap: "8px",
+                        }}
+                      >
+                        <p style={{ margin: 0, fontWeight: 600 }}>{errorMsg}</p>
+                        <a
+                          href={`https://wa.me/919725397262?text=${encodeURIComponent(
+                            `Hello Shree Ganesh Engimach, my name is ${form.name || "Interested Buyer"} (${form.phone || "Callback Requested"}). Product: ${form.product || "Bottle Packaging Machinery"}. ${form.message}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "6px",
+                            color: "#15803d",
+                            fontWeight: 700,
+                            textDecoration: "underline",
+                          }}
+                        >
+                          <FaWhatsapp size={16} /> Send Inquiry via WhatsApp Instead
+                        </a>
+                      </div>
+                    )}
 
                     <button
                       type="submit"

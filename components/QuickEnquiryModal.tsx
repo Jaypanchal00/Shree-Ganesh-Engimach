@@ -103,7 +103,10 @@ export default function QuickEnquiryModal() {
           // Ignore storage failures
         }
       } else {
-        setErrorMsg("Could not send via email right now. Please message us on WhatsApp directly.");
+        setErrorMsg(
+          data?.error ||
+            "Could not submit right now. Please message us on WhatsApp directly."
+        );
       }
     } catch {
       setErrorMsg("Connection issue while sending. Please message us on WhatsApp directly.");
